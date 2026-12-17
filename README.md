@@ -8,7 +8,7 @@ Sommerfeldのプロフィール、ソーシャルリンク、クリエイター�
 
 ### GitHub Pagesへの公開
 
-GitHub Pagesの設定で **Settings > Pages > Build and deployment > Source** を **GitHub Actions** に設定してください。`main` ブランチへのプッシュ後、`.github/workflows/deploy-pages.yml` がサイトを組み立てて自動で公開します。
+GitHub Pagesの設定で **Settings > Pages > Build and deployment > Source** を **GitHub Actions** に設定してください。`main` ブランチへのプッシュ後、`.github/workflows/deploy-pages.yml` がサイトを組み立てて自動で公開します。実行履歴には **GitHub Pages** ワークフローが表示されます。**pages build and deployment**（Jekyllを使う自動ワークフロー）が実行される場合は、公開元を **GitHub Actions** に切り替えてください。
 
 ページの更新に使うファイル:
 
@@ -33,7 +33,9 @@ GitHub ActionsがOpus音源（310～330 kbps）とジャケットを検証し、
 
 音楽アップロードのワークフローにはリポジトリへの書き込み権限が必要です。`main` にブランチ保護が設定されている場合は、GitHub Actionsによるコミットを許可してください。再生・配布する権利を持つ音源とジャケットのみをアップロードしてください。
 
+デプロイ成果物には実行ごとに異なる名前を付けているため、失敗した実行を再実行しても以前の成果物と衝突しません。
+
 ### プロジェクト
 
-- [Kotori](https://sommervt.github.io/kotori/) — 日本語学習アプリ
+- [Kotori](https://sommervt.github.io/kotori/) — 開発中のオープンソース日本語学習アプリ（MIT License）
 - [Sommer-Base-Linux](https://sommervt.github.io/Sommer-Base-Linux/) — CachyOS + Hyprland セットアップガイド
