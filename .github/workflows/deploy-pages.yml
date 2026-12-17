@@ -1,0 +1,58 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - 音楽アップロードの処理
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: GitHub Pagesを設定
+        uses: actions/configure-pages@v5
+
+      - name: 公開ファイルを準備
+        run: |
+          mkdir -p _site/music _site/page
+          cp page/index.html _site/
+          cp page/script.js page/styles.css page/background.jpg _site/page/
+          cp -R assets backnight pfpsommer sommerfeld _site/
+          cp music/catalog.json _site/music/
+          cp -R music/backups music/covers music/tracks _site/music/
+          touch _site/.nojekyll
+
+      - name: Pages artifactをアップロード
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: GitHub Pagesへデプロイ
+        id: deployment
+        uses: actions/deploy-pages@v4

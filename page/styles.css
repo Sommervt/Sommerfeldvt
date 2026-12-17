@@ -867,6 +867,17 @@ h2 {
   font-size: 10px;
 }
 
+.link-group + .link-group {
+  margin-top: 20px;
+}
+
+.link-group-title {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .link-button-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1023,6 +1034,12 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
+.coming-soon-section {
+  margin-top: 27px;
+  padding-top: 27px;
+  border-top: 1px solid var(--line);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1079,6 +1096,37 @@ h2 {
   font-size: 17px;
 }
 
+.linux-preview {
+  width: 104px;
+  height: 59px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.linux-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coming-soon-card {
+  border-color: rgba(164, 240, 220, 0.2);
+}
+
+.coming-soon-card:hover {
+  transform: none;
+  border-color: rgba(164, 240, 220, 0.3);
+  box-shadow: none;
+}
+
+.sacrilege-icon {
+  background: linear-gradient(145deg, rgba(164, 240, 220, 0.2), rgba(114, 94, 148, 0.28));
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
 .project-copy {
   display: grid;
   min-width: 0;
@@ -1118,6 +1166,15 @@ h2 {
   border-radius: 50%;
   color: var(--mint);
   transition: transform 170ms ease;
+}
+
+.project-status {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(164, 240, 220, 0.25);
+  border-radius: 999px;
+  color: var(--mint);
+  font-size: 9px;
 }
 
 .project-card:hover .project-arrow {
@@ -1341,6 +1398,11 @@ h2 {
 
   .section-count {
     font-size: 9px;
+  }
+
+  .linux-preview {
+    width: 68px;
+    height: 48px;
   }
 }
 

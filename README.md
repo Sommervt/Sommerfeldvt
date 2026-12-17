@@ -6,6 +6,20 @@ Sommerfeldのプロフィール、ソーシャルリンク、クリエイター�
 
 ページ下部の音楽プレイヤーでは、曲名での検索、曲の選択、前後の曲への移動、シーク、利用可能な形式（OpusまたはMP3）のダウンロードができます。曲の一覧は `music/catalog.json` から読み込みます。
 
+### GitHub Pagesへの公開
+
+GitHub Pagesの設定で **Settings > Pages > Build and deployment > Source** を **GitHub Actions** に設定してください。`main` ブランチへのプッシュ後、`.github/workflows/deploy-pages.yml` がサイトを組み立てて自動で公開します。
+
+ページの更新に使うファイル:
+
+- `page/index.html` — ページの内容とリンク
+- `page/styles.css`、`page/background.jpg` — デザインと背景
+- `page/script.js` — 音楽プレイヤーなどの動作
+- `assets/`、`pfpsommer/`、`sommerfeld/`、`backnight/` — プロフィール、SNS、プロジェクト画像
+- `sommerfeld/linux/base.png` — Linuxプロジェクトのプレビュー画像
+
+デプロイ時に必要なファイルがこれらのフォルダーから公開用ディレクトリへコピーされます。元のフォルダー構成はそのまま保たれるため、ページ更新時も各ファイルを元の場所で編集してください。
+
 
 ### GitHubから曲を追加する（リポジトリの複製不要）
 
@@ -15,9 +29,9 @@ Sommerfeldのプロフィール、ソーシャルリンク、クリエイター�
 2. 音源とジャケットを同じファイル名でアップロードします。例: `曲名.opus` と `曲名.jpg`。ジャケットは `.jpg`、`.jpeg`、`.png`、`.webp` に対応しています。
 3. `main` に直接コミットするか、ブランチにコミットしてからプルリクエストをマージします。
 
-GitHub ActionsがOpus音源（310～330 kbps）とジャケットを検証し、各フォルダーへの整理、MP3バックアップの作成、`music/catalog.json` の更新を自動で行います。処理が完了し、GitHub Pagesが更新されたコミットを公開すると、プレイヤーに曲が追加されます。
+GitHub ActionsがOpus音源（310～330 kbps）とジャケットを検証し、各フォルダーへの整理、MP3バックアップの作成、`music/catalog.json` の更新を自動で行います。処理が完了すると、GitHub Pagesのデプロイも自動で実行され、プレイヤーに曲が追加されます。
 
-ワークフローにはリポジトリへの書き込み権限が必要です。`main` にブランチ保護が設定されている場合は、GitHub Actionsによるコミットを許可してください。GitHub Pagesは **Settings > Pages > Deploy from a branch** で、公開元を `main` ブランチの `/(root)` に設定してください。再生・配布する権利を持つ音源とジャケットのみをアップロードしてください。
+音楽アップロードのワークフローにはリポジトリへの書き込み権限が必要です。`main` にブランチ保護が設定されている場合は、GitHub Actionsによるコミットを許可してください。再生・配布する権利を持つ音源とジャケットのみをアップロードしてください。
 
 ### プロジェクト
 

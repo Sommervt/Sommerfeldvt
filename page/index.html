@@ -4,20 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11131b">
+    <script>
+      if (/\/page(?:\/index\.html)?$/.test(location.pathname)) {
+        const base = document.createElement("base");
+        base.href = "../";
+        document.head.appendChild(base);
+      }
+    </script>
     <meta name="description" content="SommerfeldのSNS、作品、プロジェクトはこちら。">
     <meta property="og:title" content="sommerfeldvt — クリエイター">
     <meta property="og:description" content="Sommerfeldのリンクとプロフィール。">
     <meta property="og:image" content="assets/banner.png">
     <title>sommerfeldvt — クリエイター</title>
     <link rel="icon" href="assets/profile.png" type="image/png">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="page/styles.css">
+    <script src="page/script.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
       <header class="topbar">
         <a class="wordmark" href="#" aria-label="sommerfeldvt ホーム">
-          <span class="wordmark-mark" aria-hidden="true"><img src="miku.jpg" alt=""></span>
+          <span class="wordmark-mark" aria-hidden="true"><img src="pfpsommer/miku.jpg" alt=""></span>
           <span>sommerfeldvt</span>
         </a>
         <nav class="top-nav" aria-label="メインナビゲーション">
@@ -71,66 +78,74 @@
                 </div>
                 <span class="section-count">7つのリンク</span>
               </div>
-              <div class="link-button-grid">
-                <a class="link-button" href="https://ko-fi.com/sommerfeld_ag" target="_blank" rel="noopener noreferrer" aria-label="Ko-fiで応援する">
-                  <img src="2.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">01</span>
-                  <span class="link-button-label"><strong>Ko-fi</strong><small>応援はこちら</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://discord.com/invite/EAEjUsdgMm" target="_blank" rel="noopener noreferrer" aria-label="Blacknight StudioのDiscordに参加する">
-                  <img src="5.gif" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">02</span>
-                  <span class="link-button-label"><strong>Blacknight Studio</strong><small>Discordコミュニティ</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://discord.com/invite/FTGA23R7at" target="_blank" rel="noopener noreferrer" aria-label="SommerfeldのDiscordに参加する">
-                  <img src="4.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">03</span>
-                  <span class="link-button-label"><strong>Discord</strong><small>Sommerfeldのコミュニティ</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://www.tiktok.com/@sommerfeld_.ag" target="_blank" rel="noopener noreferrer" aria-label="TikTokを開く">
-                  <img src="3.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">04</span>
-                  <span class="link-button-label"><strong>TikTok</strong><small>@sommerfeld_.ag</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://instagram.com/sommerfeldvt" target="_blank" rel="noopener noreferrer" aria-label="Instagramを開く">
-                  <img src="1.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">05</span>
-                  <span class="link-button-label"><strong>Instagram</strong><small>@sommerfeldvt</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://payhip.com/Sommerfeld" target="_blank" rel="noopener noreferrer" aria-label="Payhipのショップを見る">
-                  <img src="6.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">06</span>
-                  <span class="link-button-label"><strong>Payhip</strong><small>ショップを見る</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-button" href="https://github.com/Sommervt" target="_blank" rel="noopener noreferrer" aria-label="GitHubプロフィールを見る">
-                  <img src="7.jpg" alt="" loading="lazy">
-                  <span class="link-button-shade"></span>
-                  <span class="link-button-number">07</span>
-                  <span class="link-button-label"><strong>GitHub</strong><small>開発プロジェクト</small></span>
-                  <span class="link-button-arrow" aria-hidden="true">↗</span>
-                </a>
+              <div class="link-group">
+                <h3 class="link-group-title">Sommerfeld</h3>
+                <div class="link-button-grid">
+                  <a class="link-button" href="https://ko-fi.com/sommerfeld_ag" target="_blank" rel="noopener noreferrer" aria-label="Ko-fiで応援する">
+                    <img src="sommerfeld/2.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">01</span>
+                    <span class="link-button-label"><strong>Ko-fi</strong><small>応援はこちら</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-button" href="https://discord.com/invite/FTGA23R7at" target="_blank" rel="noopener noreferrer" aria-label="Sommerfeldの個人Discordに参加する">
+                    <img src="sommerfeld/4.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">02</span>
+                    <span class="link-button-label"><strong>Discord — Sommerfeld</strong><small>個人コミュニティ</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-button" href="https://www.tiktok.com/@sommerfeld_.ag" target="_blank" rel="noopener noreferrer" aria-label="TikTokを開く">
+                    <img src="sommerfeld/3.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">03</span>
+                    <span class="link-button-label"><strong>TikTok</strong><small>@sommerfeld_.ag</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-button" href="https://instagram.com/sommerfeldvt" target="_blank" rel="noopener noreferrer" aria-label="Instagramを開く">
+                    <img src="sommerfeld/1.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">04</span>
+                    <span class="link-button-label"><strong>Instagram</strong><small>@sommerfeldvt</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-button" href="https://payhip.com/Sommerfeld" target="_blank" rel="noopener noreferrer" aria-label="Payhipのショップを見る">
+                    <img src="sommerfeld/6.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">05</span>
+                    <span class="link-button-label"><strong>Payhip</strong><small>ショップを見る</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="link-button" href="https://github.com/Sommervt" target="_blank" rel="noopener noreferrer" aria-label="GitHubプロフィールを見る">
+                    <img src="sommerfeld/7.jpg" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">06</span>
+                    <span class="link-button-label"><strong>GitHub</strong><small>開発プロジェクト</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="link-group">
+                <h3 class="link-group-title">Blacknight Studio</h3>
+                <div class="link-button-grid">
+                  <a class="link-button" href="https://discord.com/invite/EAEjUsdgMm" target="_blank" rel="noopener noreferrer" aria-label="Blacknight StudioのDiscordに参加する">
+                    <img src="backnight/5.gif" alt="" loading="lazy">
+                    <span class="link-button-shade"></span>
+                    <span class="link-button-number">07</span>
+                    <span class="link-button-label"><strong>Discord</strong><small>Studioコミュニティ</small></span>
+                    <span class="link-button-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
             </section>
 
             <section id="projects" class="project-section" aria-labelledby="projects-title">
               <div class="section-heading">
                 <div>
-                  <p class="eyebrow">制作プロジェクト</p>
+                  <p class="eyebrow">Sommerfeld公式プロジェクト</p>
                   <h2 id="projects-title">プロジェクト</h2>
                 </div>
-                <span class="section-count">2つの作品</span>
+                <span class="section-count">2つの公式プロジェクト</span>
               </div>
               <div class="project-grid">
                 <article class="project-card">
@@ -147,7 +162,7 @@
                 </article>
                 <article class="project-card">
                   <a class="project-main linux-project" href="https://sommervt.github.io/Sommer-Base-Linux/" target="_blank" rel="noopener noreferrer" aria-label="Sommer-Base-Linuxのガイドを開く">
-                    <span class="project-icon linux-icon" aria-hidden="true">&gt;_</span>
+                    <span class="project-icon linux-preview" aria-hidden="true"><img src="sommerfeld/linux/base.png" alt=""></span>
                     <span class="project-copy">
                       <span class="project-kicker">Linux セットアップガイド</span>
                       <strong>Sommer-Base-Linux</strong>
@@ -158,6 +173,27 @@
                   <a class="project-source" href="https://github.com/Sommervt/Sommer-Base-Linux" target="_blank" rel="noopener noreferrer">GitHub リポジトリ <span aria-hidden="true">↗</span></a>
                 </article>
               </div>
+            </section>
+
+            <section class="coming-soon-section" aria-labelledby="development-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Blacknight Studio · 開発初期段階</p>
+                  <h2 id="development-title">開発中</h2>
+                </div>
+                <span class="section-count">開発初期段階</span>
+              </div>
+              <article class="project-card coming-soon-card">
+                <div class="project-main coming-soon-main">
+                  <span class="project-icon sacrilege-icon" aria-hidden="true">S</span>
+                  <span class="project-copy">
+                    <span class="project-kicker">ゲームプロジェクト</span>
+                    <strong>Sacrilege</strong>
+                    <small>現在は開発の初期段階です。続報をお楽しみに。</small>
+                  </span>
+                  <span class="project-status">開発中</span>
+                </div>
+              </article>
             </section>
           </div>
         </section>
@@ -220,7 +256,7 @@
       </main>
 
       <footer class="footer">
-        <a class="footer-mark" href="#" aria-label="ページの先頭へ"><img src="miku.jpg" alt=""></a>
+        <a class="footer-mark" href="#" aria-label="ページの先頭へ"><img src="pfpsommer/miku.jpg" alt=""></a>
         <div class="footer-credit">
           <p>ホンジュラスから <span aria-label="愛を込めて">♥</span> を込めて</p>
           <small class="footer-copyright">© 2026 Sommerfeld</small>
