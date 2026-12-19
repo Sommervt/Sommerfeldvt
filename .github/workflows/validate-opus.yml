@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
 
-      - name: Opus音源とジャケットの組み合わせを検証
+      - name: 音源とジャケットの組み合わせを検証
         run: python3 scripts/process_music_uploads.py --check
 
   process-upload:
@@ -41,7 +41,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
 
-      - name: ファイルを整理し、MP3バックアップとカタログを作成
+      - name: 音源をOpusへ変換し、MP3バックアップとカタログを作成
         run: python3 scripts/process_music_uploads.py
 
       - name: 処理した音楽ファイルをコミットして公開

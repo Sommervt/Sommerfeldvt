@@ -17,6 +17,7 @@ COVERS_DIR = ROOT / "music" / "covers"
 BACKUPS_DIR = ROOT / "music" / "backups"
 CATALOG_PATH = ROOT / "music" / "catalog.json"
 COVER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+OPUS_BITRATE = "160k"
 
 
 def fail(message):
@@ -56,8 +57,18 @@ def validate_opus(path):
         fail(f"{path}: Opus音声ストリームが1つだけ必要です")
 
     bitrate = int(media.get("format", {}).get("bit_rate", 0))
-    if not 310_000 <= bitrate <= 360_000:
-        fail(f"{path}: 平均ビットレート {bitrate} bps は310～360 kbpsの範囲外です")
+    if not 128_000 <= bitrate <= 360_000:
+        fail(f"{path}: 平均ビットレート {bitrate} bps は128～360 kbpsの範囲外です")
+
+
+def validate_audio_upload(path):
+    media = probe(path)
+    audio_streams = [
+        stream for stream in media.get("streams", [])
+        if stream.get("codec_type") == "audio"
+    ]
+    if len(audio_streams) != 1:
+        fail(f"{path}: 音声ストリームが1つ含まれる音声ファイルが必要です")
 
 
 def validate_mp3(path):
@@ -92,25 +103,22 @@ def collect_incoming_uploads():
             fail(f"{path}: アップロードするファイルは music/incoming/ 直下に置いてください")
 
         extension = path.suffix
-        if extension != ".opus" and extension.lower() not in COVER_EXTENSIONS:
-            fail(f"{path}: .opus音源と、同じ名前の .jpg、.jpeg、.png、.webp のジャケットをアップロードしてください")
-
         pair = uploads.setdefault(path.stem, {"tracks": [], "covers": []})
-        pair["tracks" if extension == ".opus" else "covers"].append(path)
+        pair["covers" if extension.lower() in COVER_EXTENSIONS else "tracks"].append(path)
 
     result = []
     for stem, pair in uploads.items():
         if len(pair["tracks"]) != 1 or len(pair["covers"]) != 1:
-            fail(f"{stem}: music/incoming/ に同じ名前の .opus音源とジャケットを1つずつ置いてください")
+            fail(f"{stem}: music/incoming/ に同じ名前の音源とジャケットを1つずつ置いてください")
 
         track = pair["tracks"][0]
         cover = pair["covers"][0]
-        target_track = TRACKS_DIR / track.name
+        target_track = TRACKS_DIR / f"{stem}.opus"
         target_cover = COVERS_DIR / cover.name
         if target_track.exists() or target_cover.exists():
             fail(f"{stem}: 同じ名前の曲またはジャケットがすでにあります。別のファイル名を指定してください")
 
-        validate_opus(track)
+        validate_audio_upload(track)
         validate_cover(cover)
         result.append((track, cover))
     return result
@@ -152,7 +160,7 @@ def create_mp3_backup(track, backup):
                 "-c:a",
                 "libmp3lame",
                 "-q:a",
-                "2",
+                "3",
                 str(temporary_path),
             ],
             capture_output=True,
@@ -164,6 +172,50 @@ def create_mp3_backup(track, backup):
         validate_mp3(temporary_path)
         os.chmod(temporary_path, 0o644)
         os.replace(temporary_path, backup)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
+def convert_to_opus(source, destination):
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=".opus-track-",
+        suffix=".opus",
+        dir=TRACKS_DIR,
+    )
+    os.close(descriptor)
+    temporary_path = Path(temporary_name)
+    try:
+        result = subprocess.run(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                str(source.resolve()),
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-c:a",
+                "libopus",
+                "-b:a",
+                OPUS_BITRATE,
+                "-vbr",
+                "on",
+                "-application",
+                "audio",
+                str(temporary_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode:
+            fail(f"{source} のOpus変換に失敗しました: {result.stderr.strip()}")
+        validate_opus(temporary_path)
+        os.chmod(temporary_path, 0o644)
+        os.replace(temporary_path, destination)
     finally:
         temporary_path.unlink(missing_ok=True)
 
@@ -225,7 +277,7 @@ def build_catalog():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="アップロードされたOpus音源とジャケットを処理します。")
+    parser = argparse.ArgumentParser(description="アップロードされた音源とジャケットを処理します。")
     parser.add_argument(
         "--check",
         action="store_true",
@@ -245,10 +297,11 @@ def main():
     TRACKS_DIR.mkdir(parents=True, exist_ok=True)
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
     for track, cover in uploads:
-        track_target = TRACKS_DIR / track.name
+        track_target = TRACKS_DIR / f"{track.stem}.opus"
         cover_target = COVERS_DIR / cover.name
-        track.replace(track_target)
+        convert_to_opus(track, track_target)
         cover.replace(cover_target)
+        track.unlink()
         print(f"曲とジャケットを追加しました: {track.stem}")
 
     build_catalog()
