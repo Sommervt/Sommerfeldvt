@@ -1,0 +1,123 @@
+{
+  "tracks": [
+    {
+      "title": "Calvin Harris - This Is What You Came For",
+      "cover": "music/covers/Calvin%20Harris%20-%20This%20Is%20What%20You%20Came%20For.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/Calvin%20Harris%20-%20This%20Is%20What%20You%20Came%20For.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "Calvin Harris - This Is What You Came For.opus"
+        },
+        {
+          "src": "music/backups/Calvin%20Harris%20-%20This%20Is%20What%20You%20Came%20For.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "Calvin Harris - This Is What You Came For.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Charlie Puth - Attention",
+      "cover": "music/covers/Charlie%20Puth%20-%20Attention.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/Charlie%20Puth%20-%20Attention.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "Charlie Puth - Attention.opus"
+        },
+        {
+          "src": "music/backups/Charlie%20Puth%20-%20Attention.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "Charlie Puth - Attention.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Itzdisco - Into You X Bye (Altare Remix) (Mashup)",
+      "cover": "music/covers/Itzdisco%20-%20Into%20You%20X%20Bye%20%28Altare%20Remix%29%20%28Mashup%29.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/Itzdisco%20-%20Into%20You%20X%20Bye%20%28Altare%20Remix%29%20%28Mashup%29.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "Itzdisco - Into You X Bye (Altare Remix) (Mashup).opus"
+        },
+        {
+          "src": "music/backups/Itzdisco%20-%20Into%20You%20X%20Bye%20%28Altare%20Remix%29%20%28Mashup%29.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "Itzdisco - Into You X Bye (Altare Remix) (Mashup).mp3"
+        }
+      ]
+    },
+    {
+      "title": "Lady Gaga - Paparazzi",
+      "cover": "music/covers/Lady%20Gaga%20-%20Paparazzi.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/Lady%20Gaga%20-%20Paparazzi.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "Lady Gaga - Paparazzi.opus"
+        },
+        {
+          "src": "music/backups/Lady%20Gaga%20-%20Paparazzi.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "Lady Gaga - Paparazzi.mp3"
+        }
+      ]
+    },
+    {
+      "title": "saraunh0ly - wutiwant",
+      "cover": "music/covers/saraunh0ly%20-%20wutiwant.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/saraunh0ly%20-%20wutiwant.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "saraunh0ly - wutiwant.opus"
+        },
+        {
+          "src": "music/backups/saraunh0ly%20-%20wutiwant.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "saraunh0ly - wutiwant.mp3"
+        }
+      ]
+    },
+    {
+      "title": "Taylor Swift - The Fate of Ophelia",
+      "cover": "music/covers/Taylor%20Swift%20-%20The%20Fate%20of%20Ophelia.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/Taylor%20Swift%20-%20The%20Fate%20of%20Ophelia.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "Taylor Swift - The Fate of Ophelia.opus"
+        },
+        {
+          "src": "music/backups/Taylor%20Swift%20-%20The%20Fate%20of%20Ophelia.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "Taylor Swift - The Fate of Ophelia.mp3"
+        }
+      ]
+    },
+    {
+      "title": "wiv - i love u",
+      "cover": "music/covers/wiv%20-%20i%20love%20u.jpg",
+      "format": "OPUS + MP3",
+      "sources": [
+        {
+          "src": "music/tracks/wiv%20-%20i%20love%20u.opus",
+          "type": "audio/ogg; codecs=\"opus\"",
+          "downloadName": "wiv - i love u.opus"
+        },
+        {
+          "src": "music/backups/wiv%20-%20i%20love%20u.mp3",
+          "type": "audio/mpeg",
+          "downloadName": "wiv - i love u.mp3"
+        }
+      ]
+    }
+  ]
+}
